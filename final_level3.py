@@ -1,6 +1,7 @@
 import torch
-import os
+import torch.nn as nn
 from torch.utils.data import DataLoader, random_split
+import os
 
 # utility imports
 from utilities.utils import (

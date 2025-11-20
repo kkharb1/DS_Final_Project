@@ -14,9 +14,7 @@ from core.NeuralModel import NeuralModel
 
 
 def train(model, train_loader, device, epochs=10, learning_rate=0.001):
-    """
-    Train the NeuralModel on MNIST data for a given number of epochs.
-    """
+    
     model.to(device)
     criterion = nn.CrossEntropyLoss()
 

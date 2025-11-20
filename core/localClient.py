@@ -3,10 +3,6 @@ import copy
 from torch import nn
 
 class LocalClient:
-    """
-    Represents a single federated client that performs local training
-    and returns its updated model parameters.
-    """
 
     def __init__(self, base_model, dataloader, device, cid):
         # create a private copy of the global model
@@ -22,7 +18,7 @@ class LocalClient:
         )
 
     def train_local(self, epochs: int = 1):
-        """Run local training for the given number of epochs."""
+        
         self.local_model.train()
 
         for _ in range(epochs):
@@ -39,5 +35,4 @@ class LocalClient:
         return self.export_weights()
 
     def export_weights(self):
-        """Return model parameters (moved to CPU for aggregation)."""
         return {k: v.cpu() for k, v in self.local_model.state_dict().items()}

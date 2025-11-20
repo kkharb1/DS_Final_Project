@@ -1,4 +1,4 @@
-import torch
+import torch 
 import os
 from torch.utils.data import DataLoader, random_split
 
@@ -21,11 +21,7 @@ def federated_training(
     batch_size=64,
     save_path="./fed_learning.pth",
 ):
-    """
-    Federated Learning for MNIST classification.
-    Clients train locally, server aggregates model updates.
-    """
-
+    
     # Device configuration
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
@@ -84,13 +80,7 @@ def federated_training(
     # Save model
     torch.save(global_model.state_dict(), save_path)
     print(f"Training complete. Final model saved to {save_path}")
-
     return global_model
-
-
-# ==============================
-#   MAIN EXECUTION (Fixed)
-# ==============================
 
 if __name__ == "__main__":
     print("Starting Federated Training (Level 2)...")

@@ -4,10 +4,7 @@ import torch.nn.functional as F
 
 
 class NeuralModel(nn.Module):
-    """
-    Convolutional Neural Model for MNIST digit classification.
-    Functionally identical to the original NeuralNetwork implementation.
-    """
+    
 
     def __init__(self):
         super(NeuralModel, self).__init__()
